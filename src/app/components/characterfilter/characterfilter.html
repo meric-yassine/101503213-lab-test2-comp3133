@@ -1,0 +1,43 @@
+<h1 class="page-title">Characters by house</h1>
+<p class="page-sub">
+  Choose a house. Characters without a house are available under “No house”.
+</p>
+
+<mat-form-field appearance="outline" class="house-field">
+  <mat-label>House</mat-label>
+  <mat-select placeholder="Select a house" (selectionChange)="onHouseChange($event)">
+    @for (h of houses; track h.value) {
+      <mat-option [value]="h.value">{{ h.label }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+
+@if (loading()) {
+  <div class="state">
+    <mat-spinner diameter="48" />
+  </div>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (selected()) {
+  <p class="count">{{ characters().length }} character(s)</p>
+  <div class="grid">
+    @for (c of characters(); track c.id) {
+      <mat-card class="card">
+        <div class="thumb-wrap">
+          @if (c.image) {
+            <img class="thumb" [src]="c.image" [alt]="c.name" loading="lazy" />
+          } @else {
+            <div class="thumb placeholder">No image</div>
+          }
+        </div>
+        <mat-card-header>
+          <mat-card-title>{{ c.name }}</mat-card-title>
+          <mat-card-subtitle>{{ c.house || 'No house' }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-actions align="end">
+          <a mat-button color="primary" [routerLink]="['/character', c.id]">Details</a>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+}

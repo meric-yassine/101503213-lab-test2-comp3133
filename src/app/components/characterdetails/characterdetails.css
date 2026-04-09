@@ -1,0 +1,66 @@
+.back {
+  margin-bottom: 1rem;
+}
+
+.state {
+  display: flex;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.error {
+  color: var(--mat-sys-error);
+}
+
+.detail-card {
+  overflow: hidden;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.photo {
+  background: var(--mat-sys-surface-container);
+}
+
+.photo-img {
+  width: 100%;
+  display: block;
+  vertical-align: middle;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+.photo-placeholder {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.35rem 1rem;
+  margin: 1rem 0 0;
+}
+
+.fields dt {
+  margin: 0;
+  font-weight: 500;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.fields dd {
+  margin: 0;
+}
